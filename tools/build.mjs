@@ -21,6 +21,8 @@ const pages = [
   { src: "pages/privacy.html", out: "privacy.html", nav: "privacy" },
   // Hidden until the golf app is released: built, noindex, unlinked.
   { src: "pages/golf-score-and-more.html", out: "golf-score-and-more.html", nav: "app", legacy: true, noindex: true },
+  // The golf app's own privacy policy (was privacy.html until Dec 2026): kept for the hidden guide, noindex, unlinked.
+  { src: "pages/golf-score-and-more-privacy.html", out: "golf-score-and-more-privacy.html", nav: "privacy", noindex: true },
 ];
 // Pages listed in sitemap.xml (the hidden golf pages are left out).
 const sitemapUrls = ["", "about.html", "privacy.html"];
