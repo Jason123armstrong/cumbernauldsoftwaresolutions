@@ -194,7 +194,8 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta property="og:image:height" content="630">
 ${ogImageAlt ? `<meta property="og:image:alt" content="${esc(ogImageAlt)}">\n` : ""}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${legacy ? "#0b2e18" : "#0b1d36"}">
-<link rel="icon" href="${p}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${p}favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="${p}apple-touch-icon.png">
 ${head}
 ${jsonLd(jsonld)}</head>
 <body>
