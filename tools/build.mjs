@@ -82,10 +82,9 @@ function header(p, nav) {
     <a class="brand" href="${p}index.html">${logo(p)}<span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="${p}index.html#apps">Our apps</a>
-      <a href="${p}index.html#how">How we build</a>
+      <a href="${p}index.html"${cur("home")}>Home</a>
       <a href="${p}about.html"${cur("about")}>About</a>
-      <a href="${p}index.html#services">Services</a>
+      <a href="${p}privacy.html"${cur("privacy")}>Privacy</a>
       <a class="cta" href="${p}index.html#contact">Contact</a>
     </nav>
   </div>
