@@ -95,6 +95,7 @@ h2 { font-size: 34px; margin: 8px 0 14px; }
 .founder-short p.story { max-width: 760px; margin: 0 0 16px; }
 .wins { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 20px; }
 .win { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.win.wide { grid-column: 1 / -1; }
 .win strong { display: block; font-size: 19px; color: var(--blue-ink); line-height: 1.25; margin-bottom: 4px; }
 .more { font-weight: 700; }
 
