@@ -100,7 +100,6 @@ function footer(p) {
       </div>
       <div><h2 class="foot-h">Apps</h2><ul>
         <li><a href="https://www.chessosaurus.com/">Chessosaurus</a></li>
-        <li><span>Golf Score &amp; More (in development)</span></li>
       </ul></div>
       <div><h2 class="foot-h">Company</h2><ul>
         <li><a href="${p}about.html">About</a></li>
