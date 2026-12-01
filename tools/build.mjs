@@ -109,7 +109,6 @@ function footer(p) {
       </ul></div>
       <div><h2 class="foot-h">Legal</h2><ul>
         <li><a href="${p}privacy.html">Privacy policy</a></li>
-        <li><a href="https://www.chessosaurus.com/privacy.html">Chessosaurus privacy policy</a></li>
       </ul></div>
     </div>
     <div class="legal">
