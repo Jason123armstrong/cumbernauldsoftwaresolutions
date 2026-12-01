@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Players and handicaps · Cumbernauld Software Solutions</title>
 <meta name="description" content="How to add players and handicaps in Golf Score &amp; More.">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://cumbernauldsoftwaresolutions.com/wiki/players.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Cumbernauld Software Solutions">
 <meta property="og:title" content="Players and handicaps · Cumbernauld Software Solutions">
 <meta property="og:description" content="How to add players and handicaps in Golf Score &amp; More.">
 <meta property="og:url" content="https://cumbernauldsoftwaresolutions.com/wiki/players.html">
-<meta property="og:image" content="https://cumbernauldsoftwaresolutions.com/img/og.png">
+<meta property="og:image" content="https://cumbernauldsoftwaresolutions.com/img/og-chessosaurus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b2e18">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +27,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html"><img class="brand-mark" src="../img/company-icon.png" alt="" width="38" height="38"><span>Cumbernauld Software<small>Solutions Limited</small></span></a>
+    <a class="brand" href="../index.html"><img class="brand-mark" src="../img/company-icon.png" alt="" width="38" height="38"><span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="../index.html">Home</a>
-      <a href="../golf-score-and-more.html">Golf Score &amp; More</a>
-      <a href="https://www.chessosaurus.com/">Chessosaurus</a>
-      <a href="../wiki/index.html" aria-current="page">Guide</a>
-      <a href="../index.html#company">Company</a>
-      <a class="cta" href="../index.html#contact">Contact us</a>
+      <a href="../index.html#apps">Our apps</a>
+      <a href="../index.html#how">How we build</a>
+      <a href="../about.html">About</a>
+      <a href="../index.html#services">Services</a>
+      <a class="cta" href="../index.html#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -77,25 +81,21 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="../index.html"><img class="brand-mark" src="../img/company-icon.png" alt="" width="38" height="38"><span>Cumbernauld Software<small>Solutions Limited</small></span></a>
-        <p style="margin-top:16px;max-width:320px">Independent software company in Cumbernauld, Scotland. We make Golf Score &amp; More and Chessosaurus for Android.</p>
+        <a class="brand" href="../index.html"><img class="brand-mark" src="../img/company-icon.png" alt="" width="38" height="38"><span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
+        <p style="max-width:320px">Independent software company in Cumbernauld, Scotland. Makers of Chessosaurus.</p>
       </div>
-      <div><h4>Products</h4><ul>
-        <li><a href="../golf-score-and-more.html">Golf Score &amp; More</a></li>
+      <div><h2 class="foot-h">Apps</h2><ul>
         <li><a href="https://www.chessosaurus.com/">Chessosaurus</a></li>
-        <li><a href="../golf-score-and-more.html#features">Features</a></li>
-        <li><a href="../golf-score-and-more.html#screens">Screenshots</a></li>
+        <li><span>Golf Score &amp; More (in development)</span></li>
       </ul></div>
-      <div><h4>Help</h4><ul>
-        <li><a href="../wiki/index.html">User guide</a></li>
-        <li><a href="../wiki/getting-started.html">Getting started</a></li>
-        <li><a href="../wiki/troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="mailto:support@cumbernauldsoftwaresolutions.com">Email support</a></li>
-      </ul></div>
-      <div><h4>Company</h4><ul>
-        <li><a href="../index.html#company">About us</a></li>
+      <div><h2 class="foot-h">Company</h2><ul>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../index.html#services">Services</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h2 class="foot-h">Legal</h2><ul>
         <li><a href="../privacy.html">Privacy policy</a></li>
+        <li><a href="https://www.chessosaurus.com/privacy.html">Chessosaurus privacy policy</a></li>
       </ul></div>
     </div>
     <div class="legal">
@@ -109,6 +109,10 @@
   var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
   if (b && n) b.addEventListener('click', function () {
     var open = n.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  if (b && n) n.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Open menu'); }
   });
   var d = document.querySelector('.wiki-nav details');
   if (d && window.matchMedia('(max-width: 900px)').matches) d.removeAttribute('open');

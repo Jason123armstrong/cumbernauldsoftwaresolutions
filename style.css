@@ -445,3 +445,6 @@ body:has(.dev) .site-header .nav .cta { background: var(--dev-blue); color: #fff
   .dev .tile-head h3 { font-size: 24px; }
   .dev .tile-body > p { font-size: 17px; } .dev .tile-body ul { font-size: 16px; }
 }
+
+/* v3 footer headings (h2 for heading order) on the hidden golf pages */
+.site-footer .foot-h { color: #fff; font: 600 14px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; margin: 6px 0 14px; }

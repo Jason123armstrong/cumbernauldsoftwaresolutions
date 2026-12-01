@@ -1,6 +1,10 @@
 // Builds the static site: wraps each page in src/ with the shared header, footer and wiki sidebar.
 // Run from the site folder:  node tools/build.mjs
 // Each source file starts with a JSON header comment:  <!--{"title": "...", "description": "..."}-->
+// Optional header keys: "fullTitle" (the whole <title>), "ogImage", "ogImageAlt", "jsonld" ("home" or "about").
+//
+// v3 (Dec 2026): the home, About and privacy pages use site.css. The golf page and its guide are hidden until the
+// app is released: they are still built (style.css, noindex) but nothing in the menu, footer or sitemap links to them.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,9 +17,13 @@ const YEAR = new Date().getFullYear();
 // Top-level pages: source file -> output file
 const pages = [
   { src: "pages/index.html", out: "index.html", nav: "home" },
-  { src: "pages/golf-score-and-more.html", out: "golf-score-and-more.html", nav: "app" },
+  { src: "pages/about.html", out: "about.html", nav: "about" },
   { src: "pages/privacy.html", out: "privacy.html", nav: "privacy" },
+  // Hidden until the golf app is released: built, noindex, unlinked.
+  { src: "pages/golf-score-and-more.html", out: "golf-score-and-more.html", nav: "app", legacy: true, noindex: true },
 ];
+// Pages listed in sitemap.xml (the hidden golf pages are left out).
+const sitemapUrls = ["", "about.html", "privacy.html"];
 
 // Wiki: grouped and in reading order
 export const wiki = [
@@ -69,15 +77,14 @@ function header(p, nav) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${p}index.html">${logo(p)}<span>Cumbernauld Software<small>Solutions Limited</small></span></a>
+    <a class="brand" href="${p}index.html">${logo(p)}<span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="${p}index.html"${cur("home")}>Home</a>
-      <a href="${p}golf-score-and-more.html"${cur("app")}>Golf Score &amp; More</a>
-      <a href="https://www.chessosaurus.com/">Chessosaurus</a>
-      <a href="${p}wiki/index.html"${cur("wiki")}>Guide</a>
-      <a href="${p}index.html#company"${cur("company")}>Company</a>
-      <a class="cta" href="${p}index.html#contact">Contact us</a>
+      <a href="${p}index.html#apps">Our apps</a>
+      <a href="${p}index.html#how">How we build</a>
+      <a href="${p}about.html"${cur("about")}>About</a>
+      <a href="${p}index.html#services">Services</a>
+      <a class="cta" href="${p}index.html#contact">Contact</a>
     </nav>
   </div>
 </header>`;
@@ -88,25 +95,21 @@ function footer(p) {
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="${p}index.html">${logo(p)}<span>Cumbernauld Software<small>Solutions Limited</small></span></a>
-        <p style="margin-top:16px;max-width:320px">Independent software company in Cumbernauld, Scotland. We make Golf Score &amp; More and Chessosaurus for Android.</p>
+        <a class="brand" href="${p}index.html">${logo(p)}<span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
+        <p style="max-width:320px">Independent software company in Cumbernauld, Scotland. Makers of Chessosaurus.</p>
       </div>
-      <div><h4>Products</h4><ul>
-        <li><a href="${p}golf-score-and-more.html">Golf Score &amp; More</a></li>
+      <div><h2 class="foot-h">Apps</h2><ul>
         <li><a href="https://www.chessosaurus.com/">Chessosaurus</a></li>
-        <li><a href="${p}golf-score-and-more.html#features">Features</a></li>
-        <li><a href="${p}golf-score-and-more.html#screens">Screenshots</a></li>
+        <li><span>Golf Score &amp; More (in development)</span></li>
       </ul></div>
-      <div><h4>Help</h4><ul>
-        <li><a href="${p}wiki/index.html">User guide</a></li>
-        <li><a href="${p}wiki/getting-started.html">Getting started</a></li>
-        <li><a href="${p}wiki/troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="mailto:support@cumbernauldsoftwaresolutions.com">Email support</a></li>
-      </ul></div>
-      <div><h4>Company</h4><ul>
-        <li><a href="${p}index.html#company">About us</a></li>
+      <div><h2 class="foot-h">Company</h2><ul>
+        <li><a href="${p}about.html">About</a></li>
+        <li><a href="${p}index.html#services">Services</a></li>
         <li><a href="${p}index.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h2 class="foot-h">Legal</h2><ul>
         <li><a href="${p}privacy.html">Privacy policy</a></li>
+        <li><a href="https://www.chessosaurus.com/privacy.html">Chessosaurus privacy policy</a></li>
       </ul></div>
     </div>
     <div class="legal">
@@ -122,6 +125,10 @@ const script = `<script>
   var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
   if (b && n) b.addEventListener('click', function () {
     var open = n.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  if (b && n) n.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Open menu'); }
   });
   var d = document.querySelector('.wiki-nav details');
   if (d && window.matchMedia('(max-width: 900px)').matches) d.removeAttribute('open');
@@ -142,8 +149,33 @@ const script = `<script>
 })();
 </script>`;
 
-function layout({ title, description, body, p, nav, canonical }) {
-  const fullTitle = title === SITE ? SITE : `${title} · ${SITE}`;
+function jsonLd(kind) {
+  const org = { "@type": "Organization", "@id": `${DOMAIN}/#org`, name: SITE, legalName: "Cumbernauld Software Solutions Ltd",
+    url: `${DOMAIN}/`, logo: `${DOMAIN}/img/company-logo.png`, email: "info@cumbernauldsoftwaresolutions.com",
+    foundingDate: "2021", identifier: "SC717373", sameAs: ["https://www.chessosaurus.com/"],
+    founder: { "@id": `${DOMAIN}/about.html#jason` } };
+  const person = { "@type": "Person", "@id": `${DOMAIN}/about.html#jason`, name: "Jason Armstrong", jobTitle: "Founder and Director",
+    worksFor: { "@id": `${DOMAIN}/#org` }, image: `${DOMAIN}/img/photo-5-site-avatar.jpg`, url: `${DOMAIN}/about.html` };
+  // No price and no offers: the owner's rule (Dec 2026) is no price anywhere on the company site.
+  const app = { "@type": "SoftwareApplication", name: "Chessosaurus", url: "https://www.chessosaurus.com/",
+    applicationCategory: "EducationalApplication", operatingSystem: "Fire OS",
+    audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 12 },
+    publisher: { "@id": `${DOMAIN}/#org` }, image: `${DOMAIN}/img/og-chessosaurus.jpg` };
+  const graph = kind === "home" ? [org, person, app]
+    : kind === "about" ? [org, person, { "@type": "ProfilePage", url: `${DOMAIN}/about.html`, mainEntity: { "@id": `${DOMAIN}/about.html#jason` } }]
+    : null;
+  return graph ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>\n` : "";
+}
+
+function layout({ title, fullTitle: ft, description, body, p, nav, canonical, legacy, noindex, ogImage, ogImageAlt, jsonld }) {
+  const fullTitle = ft || (title === SITE ? SITE : `${title} · ${SITE}`);
+  const og = ogImage || "img/og-chessosaurus.jpg";
+  const head = legacy
+    ? `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${p}style.css">`
+    : `<link rel="stylesheet" href="${p}site.css">`;
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -151,19 +183,20 @@ function layout({ title, description, body, p, nav, canonical }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${DOMAIN}/${canonical}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${DOMAIN}/${canonical}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${DOMAIN}/${canonical}">
-<meta property="og:image" content="${DOMAIN}/img/og.png">
-<meta name="theme-color" content="#0b2e18">
+<meta property="og:image" content="${DOMAIN}/${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+${ogImageAlt ? `<meta property="og:image:alt" content="${esc(ogImageAlt)}">\n` : ""}<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="${legacy ? "#0b2e18" : "#0b1d36"}">
 <link rel="icon" href="${p}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${p}style.css">
-</head>
+${head}
+${jsonLd(jsonld)}</head>
 <body>
 ${header(p, nav)}
 <main id="main">
@@ -191,7 +224,7 @@ function buildPages() {
   for (const pg of pages) {
     const { meta, body } = readSource(pg.src);
     const canonical = pg.out === "index.html" ? "" : pg.out;
-    writeFileSync(join(root, pg.out), layout({ ...meta, body, p: "", nav: pg.nav, canonical }));
+    writeFileSync(join(root, pg.out), layout({ ...meta, body, p: "", nav: pg.nav, canonical, legacy: pg.legacy, noindex: pg.noindex }));
     console.log("built", pg.out);
   }
 }
@@ -219,13 +252,13 @@ ${body}
 ${pager}
 </div></article>
 </div>`;
-    writeFileSync(join(root, "wiki", `${slug}.html`), layout({ ...meta, body: html, p: "../", nav: "wiki", canonical: `wiki/${slug}.html` }));
+    writeFileSync(join(root, "wiki", `${slug}.html`), layout({ ...meta, body: html, p: "../", nav: "wiki", canonical: `wiki/${slug}.html`, legacy: true, noindex: true }));
     console.log("built", `wiki/${slug}.html`);
   });
 }
 
 function buildSitemap() {
-  const urls = ["", "golf-score-and-more.html", "privacy.html", ...wiki.flatMap((g) => g.items.map(([s]) => `wiki/${s}.html`))];
+  const urls = sitemapUrls;
   writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${DOMAIN}/${u}</loc></url>`).join("\n")}
