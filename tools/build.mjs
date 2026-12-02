@@ -17,6 +17,7 @@ const YEAR = new Date().getFullYear();
 // Top-level pages: source file -> output file
 const pages = [
   { src: "pages/index.html", out: "index.html", nav: "home" },
+  { src: "pages/how-we-build.html", out: "how-we-build.html", nav: "how" },
   { src: "pages/about.html", out: "about.html", nav: "about" },
   { src: "pages/privacy.html", out: "privacy.html", nav: "privacy" },
   // Hidden until the golf app is released: built, noindex, unlinked.
@@ -25,7 +26,7 @@ const pages = [
   { src: "pages/golf-score-and-more-privacy.html", out: "golf-score-and-more-privacy.html", nav: "privacy", noindex: true },
 ];
 // Pages listed in sitemap.xml (the hidden golf pages are left out).
-const sitemapUrls = ["", "about.html", "privacy.html"];
+const sitemapUrls = ["", "how-we-build.html", "about.html", "privacy.html"];
 
 // Wiki: grouped and in reading order
 export const wiki = [
@@ -83,6 +84,7 @@ function header(p, nav) {
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="${p}index.html"${cur("home")}>Home</a>
+      <a href="${p}how-we-build.html"${cur("how")}>How we build</a>
       <a href="${p}about.html"${cur("about")}>About</a>
       <a href="${p}privacy.html"${cur("privacy")}>Privacy</a>
       <a class="cta" href="${p}index.html#contact">Contact</a>
@@ -103,6 +105,7 @@ function footer(p) {
         <li><a href="https://www.chessosaurus.com/">Chessosaurus</a></li>
       </ul></div>
       <div><h2 class="foot-h">Company</h2><ul>
+        <li><a href="${p}how-we-build.html">How we build</a></li>
         <li><a href="${p}about.html">About</a></li>
         <li><a href="${p}index.html#services">Services</a></li>
         <li><a href="${p}index.html#contact">Contact</a></li>
