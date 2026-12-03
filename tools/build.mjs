@@ -160,7 +160,7 @@ function jsonLd(kind) {
     worksFor: { "@id": `${DOMAIN}/#org` }, image: `${DOMAIN}/img/photo-5-site-avatar.jpg`, url: `${DOMAIN}/about.html` };
   // No price and no offers: the owner's rule (Dec 2026) is no price anywhere on the company site.
   const app = { "@type": "SoftwareApplication", name: "Chessosaurus", url: "https://www.chessosaurus.com/",
-    applicationCategory: "EducationalApplication", operatingSystem: "Fire OS",
+    applicationCategory: "EducationalApplication", operatingSystem: "Android 8.0 or later; Fire OS 7 or later",
     audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 12 },
     publisher: { "@id": `${DOMAIN}/#org` }, image: `${DOMAIN}/img/og-chessosaurus.jpg` };
   const graph = kind === "home" ? [org, person, app]
