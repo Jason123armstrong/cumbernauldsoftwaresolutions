@@ -164,3 +164,16 @@ h2 { font-size: 34px; margin: 8px 0 14px; }
   .founder-short { grid-template-columns: 1fr; gap: 18px; }
   .founder-short .avatar { width: 140px; height: 140px; }
 }
+
+/* Phones and small tablets: the Chessosaurus picture comes straight after the opening words, so it shows in the first screen. */
+@media (max-width: 900px) {
+  .hero .wrap { gap: 0; }
+  .hero .wrap > div:first-child { display: contents; }
+  .hero .eyebrow { order: 1; justify-self: start; }
+  .hero h1 { order: 2; }
+  .hero p.lead { order: 3; }
+  .hero-art { order: 4; margin-top: 22px; }
+  .hero .facts { order: 5; }
+  .hero .btns { order: 6; }
+  .hero .small-note { order: 7; }
+}

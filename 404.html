@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Cumbernauld Software Solutions</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1d36">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand-mark" src="img/company-icon.png" alt="" width="38" height="38"><span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-we-build.html">How we build</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="cta" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <h1>Page not found</h1>
+  <p class="lead">Sorry, that page isn’t here. It may have moved.</p>
+</div></section>
+<section><div class="wrap">
+  <p><a class="btn primary" href="index.html">Go to the home page</a></p>
+  <p>Looking for Chessosaurus? Visit <a href="https://www.chessosaurus.com/">chessosaurus.com</a>. Or see <a href="how-we-build.html">How we build</a>, <a href="about.html">About</a> and <a href="privacy.html">Privacy</a>.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-mark" src="img/company-icon.png" alt="" width="38" height="38"><span>Cumbernauld Software<small>Solutions Ltd</small></span></a>
+        <p style="max-width:320px">Independent software company in Cumbernauld, Scotland. Makers of Chessosaurus.</p>
+      </div>
+      <div><h2 class="foot-h">Apps</h2><ul>
+        <li><a href="https://www.chessosaurus.com/">Chessosaurus</a></li>
+      </ul></div>
+      <div><h2 class="foot-h">Company</h2><ul>
+        <li><a href="how-we-build.html">How we build</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul></div>
+      <div><h2 class="foot-h">Legal</h2><ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Cumbernauld Software Solutions Ltd. All rights reserved.</span>
+      <span>Cumbernauld Software Solutions Ltd is a private limited company registered in Scotland, company number SC717373. Registered office: 26 Wellesley Drive, Cumbernauld, Glasgow, G68 9PG, Scotland.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
+  if (b && n) b.addEventListener('click', function () {
+    var open = n.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  if (b && n) n.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Open menu'); }
+  });
+  var d = document.querySelector('.wiki-nav details');
+  if (d && window.matchMedia('(max-width: 900px)').matches) d.removeAttribute('open');
+  var s = document.getElementById('wiki-search');
+  if (s) s.addEventListener('input', function () {
+    var q = s.value.trim().toLowerCase(), any = false;
+    if (q && d) d.setAttribute('open', '');
+    document.querySelectorAll('.wiki-nav li').forEach(function (li) {
+      var hit = !q || (li.textContent + ' ' + (li.dataset.keys || '')).toLowerCase().indexOf(q) !== -1;
+      li.style.display = hit ? '' : 'none'; if (hit) any = true;
+    });
+    document.querySelectorAll('.wiki-nav h4').forEach(function (h) {
+      var ul = h.nextElementSibling, vis = ul && Array.prototype.some.call(ul.children, function (li) { return li.style.display !== 'none'; });
+      h.style.display = vis ? '' : 'none';
+    });
+    var nr = document.querySelector('.no-results'); if (nr) nr.style.display = any ? 'none' : 'block';
+  });
+})();
+</script>
+</body>
+</html>
