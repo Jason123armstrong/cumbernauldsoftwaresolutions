@@ -16,18 +16,13 @@ const YEAR = new Date().getFullYear();
 
 // Top-level pages: source file -> output file
 const pages = [
-  { src: "pages/index.html", out: "index.html", nav: "home" },
-  { src: "pages/how-we-build.html", out: "how-we-build.html", nav: "how" },
-  { src: "pages/about.html", out: "about.html", nav: "about" },
-  { src: "pages/privacy.html", out: "privacy.html", nav: "privacy" },
+  // Since 28 December 2026 the home page, How we build, About, Privacy and the games' pages are made elsewhere
+  // and changed here as finished pages. Don't build them from src/: that would bring the old pages back.
   // Hidden until the golf app is released: built, noindex, unlinked.
   { src: "pages/golf-score-and-more.html", out: "golf-score-and-more.html", nav: "app", legacy: true, noindex: true },
   // The golf app's own privacy policy (was privacy.html until Dec 2026): kept for the hidden guide, noindex, unlinked.
   { src: "pages/golf-score-and-more-privacy.html", out: "golf-score-and-more-privacy.html", nav: "privacy", noindex: true },
 ];
-// Pages listed in sitemap.xml (the hidden golf pages are left out).
-const sitemapUrls = ["", "how-we-build.html", "about.html", "privacy.html"];
-
 // Wiki: grouped and in reading order
 export const wiki = [
   { group: "Getting started", items: [
@@ -261,14 +256,9 @@ ${pager}
 }
 
 function buildSitemap() {
-  const urls = sitemapUrls;
-  writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${DOMAIN}/${u}</loc></url>`).join("\n")}
-</urlset>
-`);
+  // sitemap.xml is written by hand now (see the note at the top pages)
   writeFileSync(join(root, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\nSitemap: ${DOMAIN}/sitemap.xml\n`);
-  console.log("built sitemap.xml, robots.txt");
+  console.log("built robots.txt");
 }
 
 buildPages();
