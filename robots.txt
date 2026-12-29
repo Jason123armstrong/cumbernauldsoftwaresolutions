@@ -3,3 +3,4 @@ Allow: /
 Disallow: /src/
 Disallow: /tools/
 Sitemap: https://cumbernauldsoftwaresolutions.com/sitemap.xml
+Sitemap: https://cumbernauldsoftwaresolutions.com/sitemap-images.xml
