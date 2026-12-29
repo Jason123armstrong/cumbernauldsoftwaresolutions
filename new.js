@@ -2,6 +2,8 @@
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement,KEY='animation';
 // Stop animation: kept until the tab is closed. No cookie, nothing sent.
 const less=matchMedia('(prefers-reduced-motion: reduce)');
+// the red X of eXtinction: coloured here, so that the word stays one word for screen readers and search engines
+if(window.Highlight&&CSS.highlights){const H=new Highlight;$$('.x').forEach(e=>{const t=e.firstChild;if(t&&t.nodeType===3&&t.data[1]==='X'){const r=new Range;r.setStart(t,1);r.setEnd(t,2);H.add(r)}});CSS.highlights.set('bigx',H)}
 const word=()=>{const s=root.classList.contains('still');$('.stop').hidden=false;$('.stop span').innerHTML=(s?'Start':'Stop')+'<span> animation</span>';$('.stop').setAttribute('aria-label',(s?'Start':'Stop')+' animation')};
 $('.stop').onclick=()=>{const s=root.classList.toggle('still');try{sessionStorage.setItem(KEY,s?'stopped':'on')}catch(e){}word();tell()};word();
 // How lively may the page be? "light" on a slow line, with data saver, or on a device that can't keep up. The visitor's own Stop button always comes first. Nothing is sent or kept.
