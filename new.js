@@ -8,19 +8,20 @@ $('.stop').onclick=()=>{const s=root.classList.toggle('still');try{sessionStorag
 const net=navigator.connection,line=()=>{if(net&&(net.saveData||/2g|3g/.test(net.effectiveType)))return 'slow';
  // Safari and Firefox don't tell: look at how fast this page's own files came
  const f=performance.getEntriesByType('resource').filter(e=>e.transferSize>12000&&e.duration>0);if(f.length<2)return '';const ms=Math.max(...f.map(e=>e.responseEnd))-Math.min(...f.map(e=>e.startTime));return f.reduce((a,e)=>a+e.transferSize,0)/ms<60?'slow':'good'};
-let weak=0,want=0;
+let weak=0,want=0,fast=0;
 // say so, once, and let the visitor choose
 // friendly, small, with real progress; when the pictures are here it offers to wake everybody. It never blames the visitor
 let note,tick;const got=()=>{const a=[...document.images].filter(i=>i.loading!=='lazy'||i.complete);return [a.filter(i=>i.complete).length,a.length]};
 const wake=()=>{want=1;judge();$('.open').focus({preventScroll:true})};
 const tell=()=>{const on=root.classList.contains('light')&&!root.classList.contains('still')&&navigator.onLine;if(!on){if(note&&!note.off)note.hidden=true;clearInterval(tick);return}if(note&&note.done)return;
  if(!note){note=document.createElement('div');note.className='slow';note.setAttribute('role','status');document.body.append(note)}note.hidden=false;note.off=0;
+ if(fast&&!weak){clearInterval(tick);note.innerHTML='<b>The internet is faster now.</b><p class="why">Good news! Shall we wake everybody?</p><div><button type="button" class="ok">Wake them up</button><button type="button" class="no">Keep it simple</button></div>'}else
  note.innerHTML=`<b>Shh! Everybody’s having a rest.</b><p class="why">${weak?'Your device is busy, so we’ve stopped the movement.':'The internet is slow just now, so the pictures are still coming. Everything you can see works already.'}</p>${weak?'':'<i class="far" aria-hidden="true"><i></i></i>'}<div><button type="button" class="ok">Wake them up</button><button type="button" class="no">Keep it simple</button></div>`;
  note.querySelector('.ok').onclick=wake;note.querySelector('.no').onclick=()=>{note.done=1;note.hidden=true;clearInterval(tick);$('.open').focus({preventScroll:true})};
- clearInterval(tick);if(!weak)tick=setInterval(()=>{const [a,b]=got(),f=note.querySelector('.far>i');if(f)f.style.width=Math.round(a/b*100)+'%';if(a===b&&document.readyState==='complete'){clearInterval(tick);note.querySelector('.why').textContent='The pictures are here. Shall we wake everybody?'}},400)};
+ clearInterval(tick);if(!weak&&!fast)tick=setInterval(()=>{const [a,b]=got(),f=note.querySelector('.far>i');if(f)f.style.width=Math.round(a/b*100)+'%';if(a===b&&document.readyState==='complete'){clearInterval(tick);note.querySelector('.why').textContent='The pictures are here. Shall we wake everybody?'}},400)};
 // no internet at all: say what still works
 const cut=()=>{if(!navigator.onLine){if(!note){note=document.createElement('div');note.className='slow';note.setAttribute('role','status');document.body.append(note)}note.off=1;note.hidden=false;note.innerHTML='<b>The internet has gone away for a moment.</b><p>What’s on this page still works. Try the little game.</p>'}else if(note&&note.off){note.innerHTML='<b>The internet is back.</b>';setTimeout(()=>{if(note.off){note.off=0;note.hidden=true}},2500)}};addEventListener('offline',cut);addEventListener('online',cut);
-const judge=()=>{root.classList.toggle('light',!want&&(weak>0||line()==='slow'));tell()};judge();addEventListener('load',()=>setTimeout(judge,300));if(net&&net.addEventListener)net.addEventListener('change',judge);
+const judge=()=>{root.classList.toggle('light',!want&&(weak>0||fast>0||line()==='slow'));tell()};judge();addEventListener('load',()=>setTimeout(judge,300));if(net&&net.addEventListener)net.addEventListener('change',()=>{const s=line()==='slow';/* only when the browser itself says that the line got better */if(root.classList.contains('light')&&!weak&&!s)fast=1;if(s)fast=0;judge()});
 // count the pictures drawn in half a second: under 28 a second, twice, means less movement
 const pace=()=>{let n=0;const t0=performance.now(),f=t=>{n++;if(t-t0<500)return requestAnimationFrame(f);if(document.visibilityState!=='visible')return;if(n<14){if(++pace.bad>1){weak=1;judge()}}else pace.bad=0};requestAnimationFrame(f)};pace.bad=0;
 // The menu

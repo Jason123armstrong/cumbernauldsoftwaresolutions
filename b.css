@@ -152,3 +152,20 @@ body:not(.gvon) .gain{display:none}.tog{margin:34px 0 0!important;text-align:cen
 @media(max-width:700px){.gets .incl{grid-template-columns:minmax(0,1fr)}}
 .nw{white-space:nowrap}.hill .say .calmly{max-width:44em}.bweb .promise3{background:#fff;padding-top:0}
 @media(max-width:360px){.stick>b{display:none}.stick .b{flex:1;text-align:center}}
+/* 29 Dec 2026: "Like this website?", after the owner's picture. The laptop shows our own real front page. */
+.like{overflow:hidden;background:radial-gradient(60% 70% at 82% 30%,#6a34b8 0,transparent 70%),radial-gradient(50% 60% at 8% 100%,#5a2a93 0,transparent 70%),linear-gradient(120deg,#0b1836,#182a68 60%,#2a2370)}
+.like .in{position:relative;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(30px,3.6vw,54px) clamp(24px,4vw,60px)}
+.like h2{font-size:clamp(32px,3.5vw,54px);line-height:1.12;margin:0 0 16px}.like h2 span{display:block}.like h2 em{font-style:normal;white-space:nowrap;color:#cbb2ff;background:linear-gradient(90deg,#e0b0ff,#8fd0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.like .say2>p:not(.fg){font-size:clamp(18px,1.6vw,22px);max-width:27em}.like .row{margin-top:24px}.like .ic{width:24px;height:24px;flex:none}.like .b .ic:last-child{width:20px;height:20px}
+.like .wave{position:absolute;left:0;bottom:0;width:100%;height:46%}
+.like ul{position:relative;z-index:1;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.like li{--c:#c98bff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#16224f),#16224f);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 -1px 18px -4px var(--c)}
+.like li:nth-child(2){--c:#6ea2ff}.like li:nth-child(3){--c:#4fd3d8}.like li>.ic{width:64px;height:64px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--c) 34%,#16224f);border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent)}.like .say2{position:relative;z-index:1}
+.like li>div{text-wrap:balance}
+.like li b{font-size:23px;line-height:1.2;margin-bottom:3px}
+.kit{position:relative;padding:0 9% 0 2%;filter:drop-shadow(0 26px 34px rgba(4,8,30,.55))}.lap .scr{border:10px solid #0a0f22;border-radius:18px 18px 0 0;background:#0a0f22;aspect-ratio:16/10;overflow:hidden;box-shadow:0 0 0 2px #8c93c9,0 0 70px 6px rgba(168,108,255,.5)}.lap img{display:block;width:100%;height:auto;border-radius:6px}.lap i{display:block;height:16px;margin:0 -6%;border-radius:3px 3px 18px 18px;background:linear-gradient(#e3e6f7,#8f97c4)}
+.tel{position:absolute;right:0;bottom:-10px;width:23%;border:6px solid #0a0f22;border-radius:22px;overflow:hidden;background:#0a0f22;box-shadow:0 0 0 2px #8c93c9}.tel img{display:block;width:100%;height:auto;border-radius:15px}
+@media(prefers-reduced-motion:no-preference){.lap img{animation:lapgo 16s ease-in-out infinite alternate}}@keyframes lapgo{0%,30%{transform:none}70%,100%{transform:translateY(-25%)}}.still .lap img{animation:none!important}
+@media(max-width:1000px){.like .wave{display:none}.like .in{grid-template-columns:minmax(0,1fr)}.kit{max-width:560px;width:100%;margin-inline:auto}.like ul{grid-template-columns:minmax(0,1fr);max-width:none}}
+@media(max-width:480px){.like li{padding:16px;gap:14px}.like li>.ic{width:54px;height:54px;padding:13px}.like .row .b{width:100%}.lap .scr{border-width:7px}.tel{border-width:4px;border-radius:15px}.tel img{border-radius:10px}}
+.gvon .like{background:#15202e}.gvon .like .wave{display:none}.gvon .like h2 em{background:none;color:inherit;-webkit-text-fill-color:currentColor}.gvon .like li{background:#1f2d3f;border-color:#5b6b80;box-shadow:none}.gvon .like li>.ic{background:none;border-color:#5b6b80;border-radius:3px}.gvon .lap .scr{box-shadow:0 0 0 2px #8c93c9}
