@@ -2,6 +2,8 @@
 @font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Marcellus;src:url(fonts/marcellus.ttf) format("truetype");font-display:swap}
+/* Noto Sans Egyptian Hieroglyphs, copyright 2022 The Noto Project Authors, SIL Open Font License 1.1 (openfontlicense.org) */
+@font-face{font-family:Signs;src:url(fonts/noto-hieroglyphs.woff2) format("woff2");font-display:swap;unicode-range:U+13000-1342F}
 :root{color-scheme:light;--ink:#13294b;--soft:#40536f;--page:#fff;--band:#e3f4fb;--main:#0d5ea8;--on:#fff;--acc:#ffcf3f;--onacc:#2b2000;--line:#bcd3e2;--head:Fredoka,"Trebuchet MS",sans-serif;--body:Nunito,"Segoe UI",sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
@@ -226,7 +228,7 @@ body.words main{min-height:50vh}body.words .page-hero{background:#0b1d36}body.wo
 .tag.free{background:#ffe3b0;color:#4a2400}
 .w-egypt{--main:#8a4a1c;--on:#fff;--band:#fbe9c9;--acc:#ffcf5a;--onacc:#3a1e00;--ink:#3b2110;--soft:#6b4a33;--page:#fffaf0;--ground:#a96d3b;--sky:#fffaf0;--plate:#17375c;--pink:#fff;--head:Marcellus,Georgia,serif}
 .tile.w-egypt,.w-egypt .tile{--main:#8a4a1c}.n.w-egypt :is(h1,h2,h3){font-weight:400}.w-egypt .plate h1{font-size:clamp(36px,4vw,54px);line-height:1.08}
-.hg,.signs i{font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Apple Symbols",sans-serif;font-style:normal;font-weight:400}
+.hg,.signs i{font-family:Signs,"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic","Apple Symbols",sans-serif;font-style:normal;font-weight:400}
 .glyph .in{display:grid;gap:22px}.glyph .ask{text-align:center}.glyph input{display:block;margin:14px auto 10px;width:min(620px,100%);padding:14px 20px;border:4px solid var(--main);border-radius:18px;background:#fff;color:#3b2110;font:400 clamp(26px,4vw,42px)/1.2 var(--head);text-align:center;text-transform:uppercase;letter-spacing:.06em}
 .glyph .note{margin:0;color:var(--soft);font-size:16px}
 .paper{border-radius:30px;padding:clamp(18px,3.4vw,44px);min-height:240px;display:grid;place-items:center;--sc:#fff8e8;--si:#2f1c10;--sb:#b98438}
