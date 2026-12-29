@@ -144,3 +144,11 @@ body:not(.gvon) .gain{display:none}.tog{margin:34px 0 0!important;text-align:cen
 /* until the script has sorted the worlds, only the first one shows: nothing jumps while the page loads */
 @media(scripting:enabled){body:not(.tabs) .stagebox .show:not(#s-all):not(:target){display:none}}
 .ab{display:flex;gap:18px;justify-content:center}.ab b{display:grid;place-items:center;width:112px;height:140px;border-radius:22px;background:#fff;color:#13294b;font:700 58px/1 var(--head);box-shadow:0 10px 24px rgba(20,40,80,.16);rotate:-4deg}.ab b+b{background:#13294b;color:#ffcf3f;rotate:4deg}
+
+/* the next version, after the debate */
+.cgu{margin-top:14px;padding-top:14px}.cgu .cost{margin:0 0 12px}.tile.big .pill{margin-top:4px}
+@media(min-width:1001px){.wtop .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;align-items:center}}
+.wtop h1{font-size:clamp(36px,4.2vw,58px)}.gets h2{font-size:26px;margin:0 0 14px;color:#ffcf3f}.gets .incl{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.gets .incl li{background:rgba(255,255,255,.1);color:#fff;font-size:17px}.gets .incl li::before{border-color:#ffcf3f}
+@media(max-width:700px){.gets .incl{grid-template-columns:minmax(0,1fr)}}
+.nw{white-space:nowrap}.hill .say .calmly{max-width:44em}.bweb .promise3{background:#fff;padding-top:0}
+@media(max-width:360px){.stick>b{display:none}.stick .b{flex:1;text-align:center}}
