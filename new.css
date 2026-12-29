@@ -305,3 +305,11 @@ body.words main{min-height:50vh}body.words .page-hero{background:#0b1d36}body.wo
 .isfree{display:inline-block;background:#ffe14d;color:#1f1a4d;font:800 20px/1 var(--head);padding:8px 16px 9px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.22);margin:0 0 0 10px;vertical-align:middle}
 .tile .tag+.isfree{position:absolute;right:20px;top:-22px;z-index:5;font-size:28px;padding:12px 24px 14px;margin:0;rotate:4deg}.tile .tx{position:relative}
 dd .isfree{margin:-4px 0 0;font-size:22px}.whyfree h2{font-size:clamp(30px,3.2vw,44px)!important;line-height:1.25}.whyfree h2 .isfree{background:#4636c2;color:#fff;font-size:1.05em;padding:.12em .5em .18em;margin:0;box-shadow:none}
+
+/* the T-shirt shop */
+.shirts .in>p{max-width:46em}.tees{list-style:none;padding:0;margin:22px 0 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tees a{display:flex;flex-direction:column;align-items:center;height:100%;padding:16px 12px 18px;border-radius:22px;background:#fff;color:#13294b;text-decoration:none;text-align:center;font:600 18px/1.25 var(--head)}
+.tees img{width:100%;max-width:220px;height:auto;margin-bottom:10px}.tees a:hover b,.tees a:focus-visible b{text-decoration:underline}.shirts .note{margin-top:16px}
+.w-dinofamilygames .shirts .b{box-shadow:0 0 0 2px #fff}
+.tees.n2{grid-template-columns:repeat(2,minmax(0,290px))}
+@media(max-width:1000px){.tees:not(.n2){grid-template-columns:repeat(2,minmax(0,1fr))}}
