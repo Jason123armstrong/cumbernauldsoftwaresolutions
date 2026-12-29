@@ -141,3 +141,5 @@ body:not(.gvon) .gain{display:none}.tog{margin:34px 0 0!important;text-align:cen
 /* the website offer without example websites */
 .web .in{align-items:center}.web ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.web li{margin:0;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.1);font-size:19px;line-height:1.45}.web li b{display:block;font-size:21px}.gvon .web li{border-radius:3px}
 .wtop .in{grid-template-columns:minmax(0,1fr)!important}.wtop h1{max-width:14em}
+/* until the script has sorted the worlds, only the first one shows: nothing jumps while the page loads */
+@media(scripting:enabled){body:not(.tabs) .stagebox .show:not(#s-all):not(:target){display:none}}
