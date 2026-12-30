@@ -37,6 +37,7 @@ header{background:#0b1d36;color:#fff;display:flex;flex-wrap:wrap;gap:10px 14px;a
 .tree li.b:not(:last-child)::after,.tree .parts>li:not(:last-child)::after,.tree .leaves>li:not(:last-child)::after{content:"";position:absolute;left:-18px;top:0;bottom:0;border-left:5px solid #c3d2e0}.tree .parts>li:not(:last-child)::after{border-left:4px solid var(--k)}.tree .leaves>li:not(:last-child)::after{border-left:3px solid var(--k);left:-20px;top:-14px;bottom:-14px}
 .tree li.b::before{z-index:1}.tree .parts>.mini{display:flex;gap:16px;align-items:center}.tree .mini .ph{flex:none;width:112px;height:206px;border-width:6px;border-radius:22px;background:#0b1d36}.tree .mini img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.tree .mini b{font:600 20px/1.2 Fredoka}.tree .mini small{display:block;font:600 16px/1.35 Nunito;margin-top:4px}.tree .parts>.mini::before{display:none}.every .parts>.mini{display:none!important}.mini i.x{font-style:normal;color:#c5281a}
 @media(max-width:520px){header{gap:10px}header h1{flex:1 1 50%;font-size:21px}header button,header .price{flex:1 1 40%;padding:6px 10px}header .price{order:9}.tree #world>ul{padding-left:20px}.tree .parts,.tree .leaves{padding-left:24px}}
+@media(max-height:500px) and (min-width:640px){header{padding-top:6px;padding-bottom:6px;gap:8px}header h1{font-size:20px}header button,header .price,header .back{font-size:15px;white-space:nowrap;padding:6px 12px}}
 @media(min-width:360px) and (max-width:520px){header button{font-size:15px;white-space:nowrap;padding:6px 8px}}
 </style><noscript><style>#stage{overflow:auto!important}#world [hidden]{display:block!important}#world .mini,.root,header button{display:none!important}#world ul{padding-left:14px}#world li{margin:10px 0}</style></noscript></head><body>
 <header><a class="back" href="/app-development/#how"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back</a><h1>How we make sure</h1><button class="list">List view</button><button class="all">Show all branches</button><button class="mid">Start again</button><a class="price" href="mailto:info@cumbernauldsoftwaresolutions.com?subject=A%20price%20for%20an%20app&body=Hello%20Jason%2C%0D%0A%0D%0AMy%20app%20would%20be%20for%3A%20%0D%0AI%20would%20like%20to%20ask%3A%20%0D%0A">Ask for a price</a></header>
@@ -46,15 +47,15 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const kids=box=>$$(':scope>li>.part',box).map(p=>({el:p,box:p.nextElementSibling,subs:p.nextElementSibling.matches('.subs')?kids(p.nextElementSibling):null}));
 const topics=$$('.topic').map((el,i)=>({el,i,left:i<4,box:el.nextElementSibling,parts:kids(el.nextElementSibling)}));
 let topic=null,part=null,sub=null,every=false,seen=new Set([root,...topics.map(t=>t.el)]);
-let list=false,small=false;const hint=$('.hint'),isMap=()=>!list&&!small&&innerWidth>=1150&&innerHeight>=600;
-const X1=316,X2=630,X3=926,XS=943,XL=1266,LW=286,G=16,high=l=>l.reduce((h,p)=>h+p.el.offsetHeight+14,-14);
+const MINH=680;let list=false,small=false;const hint=$('.hint'),isMap=()=>!list&&!small&&innerWidth>=1150&&innerHeight>=MINH;
+const X1=316,X2=630,X3=926,XS=943,XL=1266,LW=286,G=16,gap=l=>l.length>7&&innerHeight<780?5:14,high=l=>l.reduce((h,p)=>h+p.el.offsetHeight+gap(l),-gap(l));
 function put(el,cx,cy){el.style.left=cx-el.offsetWidth/2+'px';el.style.top=cy-el.offsetHeight/2+'px';el.at=[cx,cy]}
 function mark(el){el.classList.toggle('new',!seen.has(el));seen.add(el)}
 function line(a,b,k,w,left){const s=left?-1:1,x1=a.at[0]+s*(a.offsetWidth/2-(a===root?6:0)),y1=a===root?Math.max(-150,Math.min(150,b.at[1]*.62)):a.at[1],x2=b.at[0]-s*b.offsetWidth/2,y2=b.at[1],m=(x2-x1)*.55;return `<path d="M${x1} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2} ${y2}" stroke="${k}" stroke-width="${w}"/>`}
 function draw(again){if(again!==1)small=false;
   const map=isMap();document.body.className=(map?'map':'tree')+(every?' every':'');
   topics.forEach(t=>{const o=every||t===topic;t.box.hidden=!o;t.el.setAttribute('aria-expanded',o);t.parts.forEach(p=>{const q=p===part||(every&&!!p.subs);p.box.hidden=!q;p.el.setAttribute('aria-expanded',q);(p.subs||[]).forEach(u=>{const v=u===sub;u.box.hidden=!v;u.el.setAttribute('aria-expanded',v)})})});
-  all.textContent=every?'Close all branches':'Show all branches';$('.list').textContent=list?'Map view':'List view';$('.list').hidden=innerWidth<1150||innerHeight<600;
+  all.textContent=every?'Close all branches':'Show all branches';$('.list').textContent=list?'Map view':'List view';$('.list').hidden=innerWidth<1150||innerHeight<MINH||small;
   $$('.sc').forEach(x=>x.classList.toggle('on',map&&!!topic&&!every&&+x.dataset.s===topic.i));
   const now=new Set([root,...topics.map(t=>t.el)]);topics.forEach(t=>{if(!t.box.hidden)t.parts.forEach(p=>{now.add(p.el);if(!p.box.hidden){if(p.subs)p.subs.forEach(u=>{now.add(u.el);if(!u.box.hidden)[...u.box.children].forEach(c=>now.add(c))});else [...p.box.children].forEach(c=>now.add(c))}})});
   now.forEach(mark);seen=now;
@@ -64,7 +65,7 @@ function draw(again){if(again!==1)small=false;
   for(const left of [true,false]){const side=topics.filter(t=>t.left===left),s=left?-1:1;
     let ys;if(every){const hs=side.map(t=>Math.max(high(t.parts),high(t.parts.flatMap(p=>p.subs||[])))+34),H=hs.reduce((a,b)=>a+b,0);let y=-H/2;ys=hs.map(h=>{const c=y+h/2;y+=h;return c})}else ys=side.map((t,i)=>(i-(side.length-1)/2)*(side.length===3?150:128));
     side.forEach((t,i)=>{const k=getComputedStyle(t.el).getPropertyValue('--k');put(t.el,s*X1,ys[i]);lines+=line(root,t.el,k,9,left);t.k=k;
-      if(!t.box.hidden){let y=ys[i]-high(t.parts)/2,down=ys[i]-high(t.parts.flatMap(p=>p.subs||[]))/2;t.parts.forEach(p=>{put(p.el,s*X2,y+p.el.offsetHeight/2);y+=p.el.offsetHeight+14;lines+=line(t.el,p.el,k,5,left);if(p.subs&&!p.box.hidden){let v=every?down:p.el.at[1]-high(p.subs)/2;p.subs.forEach(u=>{put(u.el,s*XS,v+u.el.offsetHeight/2);v+=u.el.offsetHeight+14;lines+=line(p.el,u.el,k,4,left)});down=v}})}})}
+      if(!t.box.hidden){let y=(t.parts.length>7&&!every?0:ys[i])-high(t.parts)/2,down=ys[i]-high(t.parts.flatMap(p=>p.subs||[]))/2;t.parts.forEach(p=>{put(p.el,s*X2,y+p.el.offsetHeight/2);y+=p.el.offsetHeight+gap(t.parts);lines+=line(t.el,p.el,k,5,left);if(p.subs&&!p.box.hidden){let v=every?down:p.el.at[1]-high(p.subs)/2;p.subs.forEach(u=>{put(u.el,s*XS,v+u.el.offsetHeight/2);v+=u.el.offsetHeight+gap(p.subs);lines+=line(p.el,u.el,k,4,left)});down=v}})}})}
   topics.forEach(t=>t.el.classList.toggle('dim',!!topic&&!every&&t!==topic));root.classList.toggle('dim',false);
   topics.forEach(t=>t.parts.forEach(p=>{p.el.classList.toggle('dim',!!part&&p!==part);(p.subs||[]).forEach(u=>u.el.classList.toggle('dim',!!sub&&u!==sub))}));
   const end=sub||(part&&!part.subs?part:null),from=sub?XL:X3;
