@@ -94,7 +94,7 @@
 .gain h3{align-self:start!important}.mini .mw{z-index:2}.mini.calm .mh,.mini.bold .mh{min-height:260px;overflow:hidden}.mini.bold .mh{display:flex;align-items:flex-end}.mini.calm .mb,.mini.bold .mb{position:relative;z-index:3}
 .gvon .bar .co img{filter:none}.gvon .open{background:#15202e!important}
 .apart .world>.in{pointer-events:none}.lay{bottom:16px}
-/* ---- the page "We build websites" */
+
 .bweb{background:#fff}.wtop{background:linear-gradient(135deg,#0b1d36,#1c2f6b 60%,#5a2a83);color:#fff;padding:clamp(44px,6vw,90px) 0}.wtop .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}.wtop h1{font-size:clamp(40px,5vw,66px)}.wtop p:not(.kick,.made){font-size:20px}.wtop .kick{font-weight:800;margin:0 0 12px;color:#ffcf3f}.wtop .b.yes,.wend .b.yes{background:#ffcf3f;color:#2b2000}
 .proof{text-align:center;background:var(--cream)}.proof .lead2{max-width:40em;margin-inline:auto}.rings{list-style:none;margin:34px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.rings li{position:relative}.rings svg{width:min(170px,100%);display:block;margin:0 auto}.rings circle{fill:#fff;stroke:#e6dcc0;stroke-width:9}.rings .on{fill:none;stroke:#1f9d5b;stroke-linecap:round;stroke-dasharray:var(--n) 100;rotate:-90deg;transform-origin:50% 50%}.rings.go2 .on{animation:fillr 1.3s ease-out both}@keyframes fillr{from{stroke-dasharray:0 100}}.rings b{position:absolute;left:0;right:0;top:min(85px,50cqw);translate:0 -50%;font:600 clamp(28px,3.6vw,46px)/1 var(--head)}.rings span{display:block;margin-top:10px;font-weight:800}.when{max-width:44em;margin:0 auto;font-size:17px;color:var(--soft)}.when a{color:#0b4f92;font-weight:700}
 .road{list-style:none;margin:30px 0 0;padding:0;counter-reset:r;display:grid;gap:22px}.road>li{counter-increment:r;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;border-radius:30px;padding:clamp(22px,3vw,38px);background:#eef4fb}.road>li:nth-child(even){background:#fdf3d8}.road>li:nth-child(even) .pic{order:-1}.road h3{font-size:clamp(24px,2.4vw,32px)}.road h3::before{content:counter(r);display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#13294b;color:#fff;font-size:.66em;margin-right:.6em;vertical-align:.12em}.road p{margin:10px 0 0}.road .us1{font-weight:800}
@@ -138,7 +138,7 @@ body:not(.gvon) .gain{display:none}.tog{margin:34px 0 0!important;text-align:cen
 @media(min-width:1001px){.tile.third{grid-column:span 2}.tile.third .win{height:210px}.bhome .tile.big .win{min-height:360px}}
 @media(min-width:1001px){.bhome .tile.third .win .c{max-height:103%;width:auto}.bhome .tile .c,.bhome .tile:hover .c{scale:1}}
 
-/* the website offer without example websites */
+
 .web .in{align-items:center}.web ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.web li{margin:0;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.1);font-size:19px;line-height:1.45}.web li b{display:block;font-size:21px}.gvon .web li{border-radius:3px}
 .wtop .in{grid-template-columns:minmax(0,1fr)!important}.wtop h1{max-width:14em}
 /* until the script has sorted the worlds, only the first one shows: nothing jumps while the page loads */

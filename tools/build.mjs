@@ -102,7 +102,6 @@ function footer(p) {
       <div><h2 class="foot-h">Company</h2><ul>
         <li><a href="${p}how-we-build.html">How we build</a></li>
         <li><a href="${p}about.html">About</a></li>
-        <li><a href="${p}index.html#services">Services</a></li>
         <li><a href="${p}index.html#contact">Contact</a></li>
       </ul></div>
       <div><h2 class="foot-h">Legal</h2><ul>
