@@ -1,0 +1,117 @@
+/* Phones only (owner, 2 January 2027: "How do we improve presentation whilst keeping the pc version good"). Everything stands inside one width rule: a PC and a tablet never use any of it, except the first line, which hides the phone's row of links. */
+.jump{display:none}
+@media(max-width:640px){
+/* rows one swipes: the next card always peeps in */
+.chl .pair3,.lrn .th,.foes,.tees:not(.n2){display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:4px 20px 14px!important;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+:is(.chl .pair3,.lrn .th,.foes,.tees:not(.n2))::-webkit-scrollbar{display:none}
+:is(.chl .pair3,.lrn .th,.foes,.tees:not(.n2))>*{flex:0 0 auto;scroll-snap-align:start}
+.sec,.worlds,.inside,.us{padding-block:40px}
+.sec .lead,.worlds .lead,.inside .lead{font-size:17px;margin-bottom:16px}
+
+/* the front page */
+body.bhome:not(.gvon) main{display:flex;flex-direction:column}
+body.bhome:not(.gvon) main>*{order:5}
+body.bhome:not(.gvon) main>.room{order:0}
+body.bhome:not(.gvon) main>.worlds{order:1}
+body.bhome:not(.gvon) main>.gett{order:2}
+body.bhome:not(.gvon) main>.chl{order:3}
+body.bhome:not(.gvon) main>.lrn{order:4}
+body.bhome .hill h1{font-size:33px;line-height:1.12}
+body.bhome .hill .say p:not(.small):not(.calmly){font-size:17px;margin:10px auto 16px}
+body.bhome .hill .say .small{font-size:16px;margin-bottom:6px}
+body.bhome .hero2{gap:8px;flex-wrap:nowrap}
+body.bhome .hero2 .b{padding-inline:14px;font-size:15.5px;min-height:50px;white-space:nowrap}
+body.bhome .hill .say .calmly{font-size:15px!important;line-height:1.45;margin-top:12px!important}
+/* games: the first one wide, the others two in a row */
+body.bhome .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.bhome .tile,body.bhome .tile.third{grid-column:span 1;border-radius:22px}
+body.bhome .tile.big{grid-column:1/-1}
+body.bhome .tile.third .win{zoom:.62;height:190px!important}
+body.bhome .tile .win,body.bhome .tile .win .sc{border-radius:22px 22px 0 0!important}
+body.bhome .tile.third .win,body.bhome .tile.third .win .sc{border-radius:35px 35px 0 0!important}
+body.bhome .tile h3 a::after{border-radius:22px}
+body.bhome .tile.third .tx{padding:12px 12px 14px;gap:5px}
+body.bhome .tile.big .tx{padding:14px 18px 18px;gap:6px}
+body.bhome .tile.third h3{font-size:20px;line-height:1.15}
+body.bhome .tile.big h3{font-size:28px}
+body.bhome .tile .who{font-size:15.5px;line-height:1.3}
+body.bhome .tile.third .tx>p:not(.who),body.bhome .tile.third .pill{display:none}
+body.bhome .tile.third .win{overflow:clip}
+body.bhome .tile.third .tag{font-size:13.5px;padding:4px 9px;gap:5px;white-space:nowrap}
+body.bhome .tile.third .tag+.isfree{font-size:17px;padding:6px 13px 7px;right:8px;top:-112px;z-index:5}
+body.bhome .tile.w-calmculate .win .c{left:8%!important}
+/* the shop list */
+.gett .gs{gap:12px;margin-top:16px}
+.gett .gs>li{padding:12px;border-radius:22px;grid-template-columns:60px minmax(0,1fr);gap:0 12px}
+.gett .gs img{width:60px;height:60px;border-radius:14px}
+.gett .gs h3{font-size:20px;line-height:1.15}
+.gett .bt{margin-top:10px;gap:8px}
+/* chess lessons: two cards, side by side */
+.chl .pair3{margin-top:16px!important}
+.chl .les{width:calc(100vw - 76px);max-width:420px}
+.chl .les{align-content:start;grid-template-rows:auto 1fr}
+.chl .les ul li{padding-block:7px!important;font-size:16.5px}
+.chl .les h3{font-size:22px}
+.chl .who2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px;gap:10px}
+.chl .who2 a{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;min-height:0;border-radius:20px}
+.chl .who2 a img{height:64px}
+.chl .who2 b{font-size:18px}
+.chl .who2 span{font-size:15.5px}
+/* what they practise */
+.lrn .th{margin-top:16px!important}
+.lrn .th>li{width:min(300px,calc(100vw - 84px))}
+.lrn .cd{margin-top:14px}
+/* who we are, and writing to us */
+.us .me{grid-template-columns:76px minmax(0,1fr);gap:0 16px;align-items:center}
+.us .me>div{display:contents}
+.us .me img{width:76px;grid-column:1;grid-row:1}
+.us .me h2{grid-column:2;grid-row:1;font-size:25px;margin:0}
+.us .me>div>*:not(h2){grid-column:1/-1;margin:12px 0 0}
+.us .mail{padding:20px}
+.us .mail h2{font-size:24px}
+.us .own ul{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+/* the foot: two tidy columns */
+.foot{font-size:15.5px;padding:26px 0}
+.foot nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.foot .social{gap:12px}
+.foot .social li a{min-width:44px}
+.foot .social ul{gap:0 20px}
+
+/* a game's own page */
+.jump{display:block;order:0;margin:2px -20px 0;min-width:0}
+.jump ul{list-style:none;margin:0;padding:4px 20px 6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.jump ul::-webkit-scrollbar{display:none}
+.jump a{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:99px;background:#fff;color:#13294b;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 2px #13294b}
+.jump a:focus-visible{outline:4px solid #ffcf3f;outline-offset:-6px}
+.bgame main [id]{scroll-margin-top:76px}
+.foes{margin-inline:-22px!important;margin-top:14px!important;padding-inline:22px!important;scroll-padding-inline:22px!important}
+.foes li{width:min(290px,calc(100vw - 110px))}
+.foes li:last-child{grid-column:auto}
+.col .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.col .games li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:12px 8px 14px}
+.col .games li:last-child:nth-child(odd){grid-column:1/-1}
+.col .games b{font-size:17px}
+.col .games span{font-size:15.5px;line-height:1.3}
+.box h3{margin:20px 0 10px}
+.col .steps5{gap:8px;padding-top:14px}
+.col .steps5 li{gap:8px}
+.col .steps5 img{width:68px;height:74px}
+.col .steps5 div{padding:12px 14px}
+.col .steps5 p{font-size:16px}
+.col .in3{gap:14px;margin-top:16px}
+.col .in3>div{border-top-width:3px;padding-top:12px}
+.col .in3 h3{margin-bottom:3px}
+.chk img.guard1{width:auto;height:130px;justify-self:start}
+.tale{grid-template-columns:96px minmax(0,1fr)!important;gap:14px!important;align-items:start}
+.tale h2{font-size:23px}
+.kind .in>img{display:none}
+.tees:not(.n2)>li{width:150px}
+.tees a{font-size:17px;padding:12px 10px 14px}
+.other{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;margin-inline:-20px;padding:4px 20px 10px!important;scroll-padding-inline:20px;scrollbar-width:none}
+.other::-webkit-scrollbar{display:none}
+.other>li{flex:0 0 156px;scroll-snap-align:start}
+.main-site{gap:18px}
+.main-site>img{height:120px}
+}
+@media(max-width:359px){.us .own ul{grid-template-columns:1fr}.chl .who2{grid-template-columns:1fr}body.bhome .hero2{flex-wrap:wrap}}
+@media(min-width:350px) and (max-width:640px){.bhome .bar .co span{display:block!important;font-size:12.5px;line-height:1.2}}
