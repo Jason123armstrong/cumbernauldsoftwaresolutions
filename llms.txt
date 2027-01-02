@@ -16,6 +16,7 @@ Chessosaurus has a website of its own: https://www.chessosaurus.com/
 
 ## Company
 
+- [What children practise](https://cumbernauldsoftwaresolutions.com/what-children-practise/): Colours in French and Spanish, counting dinosaurs, chess puzzles and taking turns: see what children practise in our games, and try three little games here.
 - [Home](https://cumbernauldsoftwaresolutions.com/)
 - [How we build](https://cumbernauldsoftwaresolutions.com/how-we-build.html)
 - [How we make sure our apps work](https://cumbernauldsoftwaresolutions.com/how-we-make-sure/): What we test, real faults we caught and fixed, and the team behind our apps: quality, reliability, scalability, safety and accessibility.

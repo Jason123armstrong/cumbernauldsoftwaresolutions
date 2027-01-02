@@ -1,0 +1,16 @@
+/* little games on "What children practise": colours in another language, counting, what comes next. Nothing is kept or sent. */
+(()=>{const C={red:['rojo','rouge','rot'],orange:['naranja','orange','orange'],yellow:['amarillo','jaune','gelb'],green:['verde','vert','grün'],blue:['azul','bleu','blau'],purple:['morado','violet','lila']},
+A=['redgreen','redorange','orangeyellow','orangegreen','greenblue','bluepurple'],LN=['Spanish','French','German'],LC=['es','fr','de'],
+D={trex:['T. rex'],trike:['Triceratops'],para:['Parasaur']},mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),
+pic=(f,cls,alt)=>{const i=new Image;i.src='/img/'+f+'.webp';i.className=cls;i.alt=alt;return i};
+document.querySelectorAll('.cd').forEach(g=>{const $=s=>g.querySelector(s),see=$('.see'),ans=$('.ans'),say=$('.say'),q=$('.q'),next=$('.next');let lang=1,at=-1,K=mix(Object.keys(C)),N=mix([3,4,5,6,7,8,9]),P=mix(['ABAB?A','ABCAB?','AABA?B','ABBAB?','ABCA?C']);
+const round=(right,wrong,all,draw,told)=>{ans.replaceChildren(...all.map(v=>{const b=document.createElement('button');b.type='button';draw(b,v);b.onclick=()=>{if(next.hidden===false)return;if(v===right){b.classList.add('good');say.textContent=told;next.hidden=false}else say.textContent=wrong(v)};return b}));say.textContent='';next.hidden=true},
+ask={colours(){const k=K[at%K.length],l=LC[lang];see.replaceChildren(pic('cd-'+k,'one','A '+k+' dinosaur'));q.textContent=`This dinosaur is ${k}. Which word means ${k} in ${LN[lang]}?`;
+  const o=mix(Object.keys(C).filter(x=>x!==k&&!A.includes(k+x)&&!A.includes(x+k))).slice(0,2);round(k,v=>`That one means ${v}. Try again.`,mix([k,...o]),(b,v)=>{b.textContent=C[v][lang];b.lang=l},`Yes! ${k[0].toUpperCase()+k.slice(1)} is ${C[k][lang]}.`)},
+ count(){const n=N[at%N.length],d=['trike','trex','para'][at%3];see.replaceChildren(...Array.from({length:n},()=>pic('s-'+d,'few','dinosaur')));q.textContent='How many dinosaurs can you see?';
+  round(n,v=>v<n?'There are more than that. Count again.':'There are fewer than that. Count again.',[n-1,n,n+1],(b,v)=>b.textContent=v,`Yes! There are ${n} dinosaurs.`)},
+ next(){const p=P[at%P.length],m=mix(Object.keys(D)),w=c=>m['ABC'.indexOf(c)],i=p.indexOf('?'),r={'ABAB?A':'A','ABCAB?':'C','AABA?B':'A','ABBAB?':'B','ABCA?C':'B'}[p];see.replaceChildren(...[...p].map(c=>{if(c!=='?')return pic('s-'+w(c),'few',D[w(c)][0]);const s=document.createElement('span');s.className='gap';s.textContent='?';return s}));q.textContent='Who is missing from the dino trail?';
+  round(w(r),()=>'Not this time. Look at the order again.',m.slice().sort(),(b,v)=>{b.append(pic('s-'+v,'',''),D[v][0])},`Yes! It’s ${D[w(r)][0]}.`)}}[g.dataset.game],
+go=f=>{at++;ask();if(f)ans.firstChild.focus({preventScroll:true})};
+g.querySelectorAll('.lg button').forEach((b,i,all)=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));lang=+b.dataset.l;ask()});next.onclick=()=>go(1);go();g.hidden=false});
+document.querySelectorAll('.clip').forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('button'),s=()=>b.textContent=v.paused?'▶ Play the clip':'❚❚ Pause the clip';b.hidden=false;b.onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause()};['play','pause','ended'].forEach(e=>v.addEventListener(e,s));s()})})();
